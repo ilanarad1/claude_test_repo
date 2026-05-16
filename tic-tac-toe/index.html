@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>איקס עיגול | משחק קלאסי</title>
+    <meta name="description" content="משחק איקס עיגול קלאסי עם עיצוב מודרני ואנימציות מרהיבות">
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1 class="title">
+                <span class="title-x">✕</span>
+                <span class="title-text">איקס עיגול</span>
+                <span class="title-o">○</span>
+            </h1>
+        </header>
+
+        <!-- Mode Selection Screen -->
+        <div id="mode-screen" class="screen active">
+            <div class="glass-card mode-card">
+                <h2 class="card-title">בחר מצב משחק</h2>
+                <div class="mode-buttons">
+                    <button id="btn-pvp" class="mode-btn" onclick="selectMode('pvp')">
+                        <div class="mode-icon">👥</div>
+                        <div class="mode-label">שחקן מול שחקן</div>
+                        <div class="mode-desc">שחקו ביחד על אותו מסך</div>
+                    </button>
+                    <button id="btn-ai" class="mode-btn" onclick="selectMode('ai')">
+                        <div class="mode-icon">🤖</div>
+                        <div class="mode-label">שחקן מול מחשב</div>
+                        <div class="mode-desc">האם תצליחו לנצח?</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="scoreboard glass-card">
+                <div class="score-item score-x">
+                    <span class="score-symbol x-color">✕</span>
+                    <span id="score-x" class="score-value">0</span>
+                </div>
+                <div class="score-item score-draw">
+                    <span class="score-symbol draw-color">⚡</span>
+                    <span id="score-draw" class="score-value">0</span>
+                </div>
+                <div class="score-item score-o">
+                    <span class="score-symbol o-color">○</span>
+                    <span id="score-o" class="score-value">0</span>
+                </div>
+            </div>
+
+            <div class="turn-indicator glass-card">
+                <span id="turn-text">תור של</span>
+                <span id="turn-symbol" class="turn-symbol x-color">✕</span>
+            </div>
+
+            <div class="board-wrapper">
+                <div id="board" class="board">
+                    <button class="cell" data-index="0" onclick="handleCellClick(0)"></button>
+                    <button class="cell" data-index="1" onclick="handleCellClick(1)"></button>
+                    <button class="cell" data-index="2" onclick="handleCellClick(2)"></button>
+                    <button class="cell" data-index="3" onclick="handleCellClick(3)"></button>
+                    <button class="cell" data-index="4" onclick="handleCellClick(4)"></button>
+                    <button class="cell" data-index="5" onclick="handleCellClick(5)"></button>
+                    <button class="cell" data-index="6" onclick="handleCellClick(6)"></button>
+                    <button class="cell" data-index="7" onclick="handleCellClick(7)"></button>
+                    <button class="cell" data-index="8" onclick="handleCellClick(8)"></button>
+                </div>
+                <svg id="win-line" class="win-line" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <line id="line" x1="0" y1="0" x2="0" y2="0" />
+                </svg>
+            </div>
+
+            <div class="actions">
+                <button id="btn-restart" class="action-btn restart-btn" onclick="restartGame()">
+                    <span>🔄</span> משחק חדש
+                </button>
+                <button id="btn-back" class="action-btn back-btn" onclick="goBack()">
+                    <span>↩</span> חזרה
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Modal -->
+        <div id="result-modal" class="modal-overlay">
+            <div class="modal glass-card">
+                <div id="result-emoji" class="result-emoji"></div>
+                <h2 id="result-text" class="result-text"></h2>
+                <div class="modal-actions">
+                    <button id="btn-play-again" class="action-btn restart-btn" onclick="restartGame()">
+                        שחקו שוב 🎮
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

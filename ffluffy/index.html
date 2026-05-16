@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>פלאפי בירד</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- מסך כניסה -->
+  <div id="auth-screen">
+    <div class="auth-box">
+      <div class="bird-logo">🐦</div>
+      <h1>פלאפי בירד</h1>
+
+      <div class="tabs">
+        <button class="tab active" id="tab-login" onclick="showTab('login')">כניסה</button>
+        <button class="tab" id="tab-register" onclick="showTab('register')">הרשמה</button>
+      </div>
+
+      <!-- טופס כניסה -->
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="field">
+          <label>שם משתמש</label>
+          <input type="text" id="login-username" placeholder="הכנס שם משתמש" required autocomplete="username" />
+        </div>
+        <div class="field">
+          <label>סיסמה</label>
+          <input type="password" id="login-password" placeholder="הכנס סיסמה" required autocomplete="current-password" />
+        </div>
+        <p class="error-msg" id="login-error"></p>
+        <button type="submit" class="btn-primary">כניסה למשחק</button>
+      </form>
+
+      <!-- טופס הרשמה -->
+      <form id="register-form" style="display:none" onsubmit="handleRegister(event)">
+        <div class="field">
+          <label>שם משתמש</label>
+          <input type="text" id="reg-username" placeholder="בחר שם משתמש" required autocomplete="username" />
+        </div>
+        <div class="field">
+          <label>סיסמה</label>
+          <input type="password" id="reg-password" placeholder="בחר סיסמה (לפחות 4 תווים)" required autocomplete="new-password" />
+        </div>
+        <div class="field">
+          <label>אימות סיסמה</label>
+          <input type="password" id="reg-confirm" placeholder="הכנס סיסמה שוב" required autocomplete="new-password" />
+        </div>
+        <p class="error-msg" id="reg-error"></p>
+        <p class="success-msg" id="reg-success"></p>
+        <button type="submit" class="btn-primary">הרשמה</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- מסך המשחק -->
+  <div id="game-screen" style="display:none">
+    <div class="game-header">
+      <span id="user-greeting">שלום, שחקן!</span>
+      <span id="header-score">ניקוד: 0</span>
+      <span id="header-best">שיא: 0</span>
+      <button class="btn-logout" onclick="logout()">יציאה</button>
+    </div>
+
+    <div class="canvas-wrapper">
+      <canvas id="gameCanvas" width="400" height="600"></canvas>
+
+      <!-- מסך התחלה -->
+      <div class="overlay" id="start-overlay">
+        <div class="overlay-box">
+          <h2>מוכן לעוף? 🐦</h2>
+          <p>לחץ <strong>רווח</strong> או <strong>הקלק</strong> להתחלה</p>
+          <button class="btn-primary" onclick="startGame()">התחל משחק</button>
+        </div>
+      </div>
+
+      <!-- מסך Game Over -->
+      <div class="overlay" id="gameover-overlay" style="display:none">
+        <div class="overlay-box">
+          <h2>💥 נגמר המשחק!</h2>
+          <p class="score-display">ניקוד: <span id="final-score">0</span></p>
+          <p class="best-display">שיא אישי: <span id="final-best">0</span></p>
+          <button class="btn-primary" onclick="restartGame()">שחק שוב</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
